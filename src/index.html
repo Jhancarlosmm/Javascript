@@ -1,46 +1,107 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8">
-    <title>Tarea App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taskly - Mis tareas</title>
     <link rel="shortcut icon" href="./task.ico">
-    <!-- BOOTSTRAP 4 BOOTSWATCH LUX THEME -->
-    <link rel="stylesheet" href="https://bootswatch.com/4/lux/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
   </head>
   <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <a class="brand" href="#" aria-label="Ir al inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M7 12.5l3 3 7-7"></path>
+            </svg>
+          </span>
+          <span>Taskly</span>
+        </a>
+        <span class="header-date">Mis tareas</span>
+      </header>
 
-    <!-- NAVIGATION -->
-    <nav class="navbar navbar-light bg-light">
-      <div class="container">
-        <a class="navbar-brand" href="#">Tareas App</a>
-      </div>
-    </nav>
-
-    <div class="container">
-      <div class="row my-5">
-        <div class="col-md-4">
-
-          <div class="card">
-            <div class="card-body">
-              <!-- FORM TO ADD TASKS -->
-              <form id="formTask">
-                <div class="form-group">
-                  <input type="text" id="title" placeholder="Add A Todo" class="form-control">
-                </div>
-                <div class="form-group">
-                  <textarea id="description" cols="30" rows="10" class="form-control"></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary btn-block">AGREGAR</button>
-              </form>
-            </div>
+      <section class="workspace" aria-label="Administrador de tareas">
+        <aside class="composer-panel">
+          <div class="panel-heading">
+            <span class="eyebrow">Nueva tarea</span>
+            <h1>Organiza tu día</h1>
+            <p>Escribe una tarea y mantén claras tus prioridades.</p>
           </div>
-        </div>
 
-        <div class="col-md-8">
+          <form id="formTask">
+            <div class="field">
+              <label for="title">Título</label>
+              <input type="text" id="title" placeholder="¿Qué necesitas hacer?" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="description">Descripción</label>
+              <textarea id="description" cols="30" rows="7" placeholder="Añade algunos detalles..."></textarea>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="category">Categoría</label>
+                <select id="category">
+                  <option value="Personal">Personal</option>
+                  <option value="Trabajo">Trabajo</option>
+                  <option value="Estudios">Estudios</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="priority">Prioridad</label>
+                <select id="priority">
+                  <option value="media">Media</option>
+                  <option value="alta">Alta</option>
+                  <option value="baja">Baja</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="dueDate">Fecha de vencimiento</label>
+              <input type="date" id="dueDate">
+            </div>
+            <button type="submit" class="submit-button">
+              <span>Agregar tarea</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M10 4v12M4 10h12"></path>
+              </svg>
+            </button>
+          </form>
+        </aside>
+
+        <section class="tasks-panel" aria-label="Lista de tareas">
+          <div class="tasks-heading">
+            <div>
+              <span class="eyebrow">Pendientes</span>
+              <h2>Tu lista</h2>
+            </div>
+            <span id="taskCount" class="task-count">0 tareas</span>
+          </div>
+          <div class="task-tools" aria-label="Herramientas de búsqueda y filtros">
+            <div class="search-field">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="8.5" cy="8.5" r="5.5"></circle>
+                <path d="M12.5 12.5L17 17"></path>
+              </svg>
+              <label class="sr-only" for="searchTasks">Buscar tareas</label>
+              <input type="search" id="searchTasks" placeholder="Buscar tareas">
+            </div>
+            <label class="sr-only" for="statusFilter">Filtrar por estado</label>
+            <select id="statusFilter">
+              <option value="todas">Todas</option>
+              <option value="pendientes" selected>Pendientes</option>
+              <option value="completadas">Completadas</option>
+            </select>
+          </div>
           <div id="tasks"></div>
-        </div>
-      </div>
-    </div>
+        </section>
+      </section>
+    </main>
+    <div id="liveRegion" class="sr-only" aria-live="polite"></div>
     <script src="./app.js"></script>
   </body>
 </html>
