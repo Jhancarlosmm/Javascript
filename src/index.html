@@ -21,7 +21,15 @@
           </span>
           <span>Taskly</span>
         </a>
-        <span class="header-date">Mis tareas</span>
+        <div class="header-actions">
+          <span class="header-date">Mis tareas</span>
+          <button type="button" id="notificationPermission" class="notification-button">
+            Activar avisos
+          </button>
+          <button type="button" id="alertSoundToggle" class="notification-button">
+            Activar sonido
+          </button>
+        </div>
       </header>
 
       <section class="workspace" aria-label="Administrador de tareas">
@@ -35,11 +43,11 @@
           <form id="formTask">
             <div class="field">
               <label for="title">Título</label>
-              <input type="text" id="title" placeholder="¿Qué necesitas hacer?" autocomplete="off">
+              <input type="text" id="title" placeholder="Título..." autocomplete="off">
             </div>
             <div class="field">
               <label for="description">Descripción</label>
-              <textarea id="description" cols="30" rows="7" placeholder="Añade algunos detalles..."></textarea>
+              <textarea id="description" cols="30" rows="4" placeholder="Detalles..."></textarea>
             </div>
             <div class="form-grid">
               <div class="field">
@@ -64,12 +72,19 @@
               <label for="dueDate">Fecha de vencimiento</label>
               <input type="date" id="dueDate">
             </div>
-            <button type="submit" class="submit-button">
-              <span>Agregar tarea</span>
-              <svg viewBox="0 0 20 20" aria-hidden="true">
-                <path d="M10 4v12M4 10h12"></path>
-              </svg>
-            </button>
+            <div class="field">
+              <label for="dueTime">Hora</label>
+              <input type="time" id="dueTime">
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="submit-button">
+                <span>Agregar tarea</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M10 4v12M4 10h12"></path>
+                </svg>
+              </button>
+              <button type="button" id="cancelEdit" class="cancel-button" hidden>Cancelar</button>
+            </div>
           </form>
         </aside>
 
@@ -102,6 +117,7 @@
       </section>
     </main>
     <div id="liveRegion" class="sr-only" aria-live="polite"></div>
+    <div id="notifications" class="notification-stack" aria-live="assertive" aria-atomic="false"></div>
     <script src="./app.js"></script>
   </body>
 </html>
